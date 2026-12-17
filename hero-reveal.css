@@ -1,0 +1,366 @@
+/* Hero option 4 (video + text reveal) — production styles for the homepage.
+   Height is intentionally shorter than the original full-viewport preview. */
+
+.hero.hero--reveal{
+  position:relative;
+  min-height:55vh;
+  overflow:hidden;
+  color:#fff;
+  background:#111;
+}
+
+.hero--reveal .hero-media{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 40%;
+  z-index:0;
+}
+
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(100deg,rgba(8,15,18,.92) 0%,rgba(9,17,19,.78) 42%,rgba(9,17,19,.35) 100%);
+  pointer-events:none;
+}
+
+.hero--reveal .hero-content{
+  position:relative;
+  z-index:2;
+  padding:32px 0 52px;
+}
+
+.hero--reveal .hero-footer{
+  z-index:3;
+  bottom:18px;
+}
+
+/* Higher specificity than styles.css `.hero h1` / mobile clamps */
+.hero.hero--reveal h1.hero-reveal-title{
+  display:flex;
+  flex-direction:column;
+  gap:.02em;
+  font-family:'Barlow Condensed',Impact,sans-serif;
+  font-weight:900;
+  letter-spacing:.2px;
+  /* Further scaled to fit a ~60vh hero (original was clamp(64px, 8vw, 117px)) */
+  font-size:clamp(42px,5vw,72px);
+  line-height:.89;
+  margin:12px 0;
+}
+
+.hero.hero--reveal h1.hero-reveal-title em{
+  font-style:normal;
+  color:var(--orange);
+}
+
+.hero--reveal .hero-actions{
+  margin-top:18px;
+}
+
+.hero-reveal-line{
+  opacity:0;
+  transform:translateY(18px);
+  animation:heroReveal .7s ease forwards;
+  animation-delay:calc(var(--d, 0) * .14s + .15s);
+}
+
+@keyframes heroReveal{
+  to{opacity:1;transform:none}
+}
+
+.hero--reveal .hero-chip{
+  position:absolute;
+  right:clamp(18px,4vw,48px);
+  bottom:48px;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:8px 14px 8px 8px;
+  border-radius:999px;
+  background:#ffffff12;
+  backdrop-filter:blur(8px);
+  color:#fff;
+  cursor:pointer;
+  border:1px solid #ffffff33;
+}
+
+.hero--reveal .hero-chip:hover{background:#ffffff22}
+
+.hero-chip-video{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #f5c518;
+  background:#000;
+}
+
+.hero-chip-label{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  text-transform:uppercase;
+  text-align:left;
+  max-width:110px;
+  line-height:1.3;
+}
+
+/* All CTAs: rectangular with slightly rounded corners — not pills */
+.btn,
+.btn-orange,
+.nav-cta,
+.hero-actions .btn,
+.footer-cta-btn{
+  border-radius:8px;
+}
+
+@media(max-width:760px){
+  .hero.hero--reveal{
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+  }
+  .hero--reveal .hero-content{padding:36px 0 16px}
+  .hero.hero--reveal h1.hero-reveal-title{font-size:clamp(42px,10.4vw,58px);margin:10px 0 12px}
+  /* In-flow under the CTAs so it does not cover "Explore our work" */
+  .hero--reveal .hero-chip{
+    position:relative;
+    right:auto;
+    bottom:auto;
+    margin:8px auto 56px 0;
+    max-width:calc(100% - 36px);
+    align-self:flex-start;
+    margin-left:18px;
+  }
+  .hero-chip-video{width:44px;height:44px}
+  .hero-chip-label{font-size:10px;max-width:90px}
+}
+
+@media(max-width:420px){
+  .hero--reveal .hero-content{padding:28px 0 12px}
+  .hero--reveal .hero-chip{margin:8px auto 56px 18px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero-reveal-line{animation:none!important;opacity:1!important;transform:none!important}
+  .hero--reveal .hero-media,
+  .hero-chip-video{display:none!important}
+  .hero.hero--reveal{
+    background:#111 url("images/video/hero-bg-v3-poster.jpg") center 40%/cover no-repeat;
+  }
+}
+
+/* Prevent a 2px page overflow on small screens from the unwrapped footer email */
+@media(max-width:760px){
+  .footer a{overflow-wrap:anywhere;word-break:break-word}
+}
+
+
+/* Option 1 — full-bleed photo slideshow (wide jobsite stills) */
+.hero.hero--video,
+.hero.hero--slides{
+  min-height:58vh;
+  background:#111719;
+  overflow:hidden;
+  position:relative;
+  color:#fff;
+}
+
+.hero--video .hero-media{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 38%;
+  z-index:0;
+}
+
+.hero--slides .hero-slides{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  background:#111719;
+}
+
+.hero--slides .hero-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 45%;
+  opacity:0;
+  z-index:1;
+  pointer-events:none;
+  transition:opacity 1s ease;
+  transform:scale(1);
+  transform-origin:center center;
+}
+
+.hero--slides .hero-slide.is-active{
+  opacity:1;
+  z-index:2;
+  animation:heroKenBurns 6s ease-out forwards;
+}
+
+@keyframes heroKenBurns{
+  from{transform:scale(1)}
+  to{transform:scale(1.06)}
+}
+
+.hero--video .hero-overlay,
+.hero--slides .hero-overlay{
+  z-index:1;
+  background:linear-gradient(90deg,
+    rgba(8,15,18,.96) 0%,
+    rgba(8,15,18,.90) 22%,
+    rgba(8,15,18,.74) 40%,
+    rgba(8,15,18,.38) 55%,
+    rgba(8,15,18,.16) 70%,
+    rgba(8,15,18,.06) 100%);
+}
+
+.hero--video .hero-content,
+.hero--slides .hero-content{
+  position:relative;
+  z-index:2;
+  padding:32px 0 52px;
+  /* Keep the column on the same left edge as the nav logo (.container).
+     Do not set max-width here — .container already uses margin:auto, and a
+     max-width would shrink and re-center the whole column. */
+}
+
+.hero--video .hero-description,
+.hero--slides .hero-description{max-width:470px}
+
+.hero--video .hero-footer,
+.hero--slides .hero-footer{
+  z-index:2;
+  bottom:16px;
+}
+
+.hero.hero--video h1,
+.hero.hero--slides h1{
+  font-size:clamp(40px,4.8vw,68px);
+  line-height:.9;
+  margin:12px 0 14px;
+}
+
+@media(max-width:760px){
+  .hero.hero--video,
+  .hero.hero--slides{min-height:0}
+  .hero--video .hero-content,
+  .hero--slides .hero-content{padding:28px 0 56px}
+  .hero.hero--video h1,
+  .hero.hero--slides h1{font-size:clamp(36px,9.4vw,52px);margin:10px 0 12px}
+  .hero--video .hero-media{object-position:center 38%}
+  .hero--slides .hero-slide{object-position:center 45%}
+  .hero--video .hero-overlay,
+  .hero--slides .hero-overlay{
+    background:linear-gradient(180deg,rgba(8,15,18,.92) 0%,rgba(8,15,18,.78) 45%,rgba(8,15,18,.9) 100%);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .hero--video .hero-media{display:none!important}
+  .hero.hero--video{
+    background:#111719 url("images/video/hero-bg-v4-poster.jpg") center 38%/cover no-repeat;
+  }
+  .hero--slides .hero-slide{
+    transition:none;
+  }
+  .hero--slides .hero-slide.is-active{
+    animation:none;
+    transform:none;
+  }
+}
+
+/* Full-screen hero (Nov 13): fill the viewport below the topbar + nav */
+.hero.hero--video,
+.hero.hero--slides{
+  min-height:calc(100vh - 222px);
+  min-height:calc(100svh - 222px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.hero.hero--slides > .container{width:min(1210px,calc(100% - 64px));margin-left:auto;margin-right:auto}
+@media(max-width:760px){
+  .hero.hero--video,
+  .hero.hero--slides{min-height:calc(100svh - 96px)}
+  .hero.hero--slides > .container{width:min(100% - 36px,600px)}
+}
+
+/* Hero license badges (Nov 13) */
+.hero-licenses{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-licenses span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff40;border-radius:8px;background:#0000004d;color:#fff;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.hero-licenses span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--orange)}
+.hero-licenses .hero-sb{background:var(--orange);color:#171717;border-color:var(--orange)}
+.hero-licenses .hero-sb::before{background:#171717}
+
+/* Credentials in topbar (Nov 13); hero badges only on mobile */
+.topbar-creds{display:inline-flex;align-items:center;color:#fff}
+.topbar-creds .topbar-sb{margin-left:16px;background:var(--orange);color:#171717;padding:3px 10px;border-radius:6px;font-weight:800}
+.hero-licenses{display:none}
+@media(max-width:760px){.hero-licenses{display:flex}}
+
+/* Bigger license text in top bar (Dec 10) */
+.topbar-inner{min-height:54px}
+.topbar-creds{font-size:16px;letter-spacing:1.2px}
+@media(max-width:760px){.topbar-creds{font-size:12px}}
+
+/* Header tone (Dec 10): warm off-white + safety-yellow line */
+.site-header{background:#f6f4ee!important;border-bottom:3px solid #f5c518;box-shadow:0 4px 14px #0000001a}
+@media(max-width:760px){.nav-links{background:#f6f4ee!important}}
+
+/* Header yellow + white text (Dec 10) */
+.site-header{background:#f5c518!important;border-bottom:3px solid #171717}
+.site-header .nav-links>a:not(.btn){color:#fff!important;text-shadow:0 1px 2px #0000004d}
+.site-header .nav-links>a:not(.btn):hover{color:#171717!important;text-shadow:none}
+.site-header .nav-cta{background:#171717!important;color:#fff!important}
+.site-header .nav-cta:hover{background:#000!important}
+.site-header .menu-toggle span,.site-header .menu-toggle i{background:#fff}
+@media(max-width:760px){.nav-links{background:#f5c518!important}}
+
+/* Header v3 (Dec 10): bigger logo, black text, white button */
+.site-header .nav{height:100px}
+.site-header .original-logo{width:165px;max-height:92px}
+.site-header .nav-links>a:not(.btn){color:#171717!important;text-shadow:none}
+.site-header .nav-links>a:not(.btn):hover{color:#fff!important}
+.site-header .nav-cta{background:#fff!important;color:#171717!important}
+.site-header .nav-cta:hover{background:#171717!important;color:#fff!important}
+.site-header .menu-toggle span,.site-header .menu-toggle i{background:#171717}
+html{scroll-padding-top:106px}
+@media(max-width:760px){.site-header .nav{height:76px}.site-header .original-logo{width:110px;max-height:66px}.nav-links{top:76px}}
+
+/* Bigger menu text (Dec 10) */
+.site-header .nav-links{font-size:15px;gap:28px}
+.site-header .nav-cta{font-size:14px;padding:18px 22px}
+@media(max-width:1250px){.site-header .nav-links{font-size:13px;gap:18px}}
+
+/* Shorter hero (Dec 10) */
+.hero,.hero.hero--video,.hero.hero--slides{min-height:max(500px,calc(100svh - 340px))!important}
+.hero .hero-content{padding-top:70px;padding-bottom:80px}
+@media(max-width:760px){.hero,.hero.hero--video,.hero.hero--slides{min-height:calc(100svh - 160px)!important}}
+
+/* Round SB seal in hero corner (Dec 10) */
+.hero-seal{position:absolute;top:28px;right:32px;width:150px;height:150px;z-index:3;transform:rotate(-8deg);filter:drop-shadow(0 6px 14px #00000066)}
+.topbar-creds .topbar-sb{display:none}
+@media(max-width:760px){.hero-seal{width:96px;height:96px;top:14px;right:14px}}
+
+/* Seal lower in hero (Dec 10) */
+.hero-seal{top:auto;bottom:70px;right:48px;width:170px;height:170px}
+@media(max-width:760px){.hero-seal{top:auto;bottom:20px;right:14px;width:96px;height:96px}}
+
+/* Back-to-top arrow (Dec 10) */
+.back-to-top{position:fixed;right:24px;bottom:24px;z-index:50;width:52px;height:52px;border-radius:50%;border:2px solid #171717;background:#f5c518;color:#171717;font-size:24px;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 6px 16px #00000040;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s,background .2s}
+.back-to-top.show{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{background:#171717;color:#fff}
+@media(max-width:760px){.back-to-top{right:16px;bottom:16px;width:44px;height:44px;font-size:20px}}

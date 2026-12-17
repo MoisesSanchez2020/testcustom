@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <path id="top" d="M 100,100 m -66,0 a 66,66 0 1,1 132,0"/>
+    <path id="bot" d="M 100,100 m -80,0 a 80,80 0 0,0 160,0"/>
+  </defs>
+  <circle cx="100" cy="100" r="97" fill="#171717"/>
+  <circle cx="100" cy="100" r="93" fill="#ffffff"/>
+  <circle cx="100" cy="100" r="89" fill="#f5c518"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#171717" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="100" cy="100" r="56" fill="#ffffff" stroke="#171717" stroke-width="3"/>
+  <clipPath id="inner"><circle cx="100" cy="100" r="54"/></clipPath>
+  <g clip-path="url(#inner)"><path d="M66.0,58.0 L95.8,58.0 L95.8,84.6 L134.0,120.1 L135.4,128.3 L133.3,140.3 L116.2,142.0 L115.4,138.7 L114.3,136.1 L110.0,131.6 L107.2,131.2 L106.5,128.7 L101.5,127.6 L98.7,125.2 L92.5,125.0 L91.3,123.6 L91.4,119.2 L89.5,116.1 L86.6,113.9 L82.4,108.6 L83.1,105.9 L81.7,102.8 L78.8,100.6 L78.1,95.3 L74.6,93.5 L69.6,85.5 L68.9,79.3 L64.6,73.1 L66.8,67.8 L66.0,62.4 Z" fill="#f5c518" fill-opacity="0.55" stroke="#171717" stroke-opacity="0.35" stroke-width="1"/></g>
+  <text font-family="Inter, Arial, sans-serif" font-weight="900" font-size="16" letter-spacing="2" fill="#171717">
+    <textPath href="#top" startOffset="50%" text-anchor="middle">CA CERTIFIED</textPath>
+  </text>
+  <text font-family="Inter, Arial, sans-serif" font-weight="900" font-size="15" letter-spacing="2" fill="#171717">
+    <textPath href="#bot" startOffset="50%" text-anchor="middle">SMALL BUSINESS</textPath>
+  </text>
+  <text x="38" y="106" font-family="Arial" font-size="14" fill="#ffffff" stroke="#171717" stroke-width="0.6" text-anchor="middle">★</text>
+  <text x="162" y="106" font-family="Arial" font-size="14" fill="#ffffff" stroke="#171717" stroke-width="0.6" text-anchor="middle">★</text>
+  <text x="100" y="104" font-family="'Barlow Condensed', Impact, sans-serif" font-weight="900" font-size="44" fill="#171717" text-anchor="middle">SB</text>
+  <text x="100" y="126" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="2.5" fill="#171717" text-anchor="middle">MICRO</text>
+</svg>
