@@ -219,10 +219,10 @@
 .hero--slides .hero-overlay{
   z-index:1;
   background:linear-gradient(90deg,
-    rgba(8,15,18,.96) 0%,
-    rgba(8,15,18,.90) 22%,
-    rgba(8,15,18,.74) 40%,
-    rgba(8,15,18,.38) 55%,
+    rgba(8,15,18,.80) 0%,
+    rgba(8,15,18,.70) 22%,
+    rgba(8,15,18,.56) 40%,
+    rgba(8,15,18,.30) 55%,
     rgba(8,15,18,.16) 70%,
     rgba(8,15,18,.06) 100%);
 }
