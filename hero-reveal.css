@@ -227,17 +227,6 @@
     rgba(8,15,18,.06) 100%);
 }
 
-/* Left side of the homepage hero photos, a little lighter so the image shows through. */
-.hero--slides .hero-overlay{
-  background:linear-gradient(90deg,
-    rgba(8,15,18,.84) 0%,
-    rgba(8,15,18,.78) 22%,
-    rgba(8,15,18,.64) 40%,
-    rgba(8,15,18,.36) 55%,
-    rgba(8,15,18,.16) 70%,
-    rgba(8,15,18,.06) 100%);
-}
-
 .hero--video .hero-content,
 .hero--slides .hero-content{
   position:relative;
